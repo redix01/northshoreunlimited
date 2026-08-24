@@ -183,19 +183,13 @@ export function SiteNav({
                         </nav>
 
                         <div className="hidden shrink-0 items-center gap-3 lg:flex xl:gap-5 2xl:gap-6">
-                            <Link href="/portal" className={navLinkClass}>
-                                Log In
-                            </Link>
                             {registrationOpen && (
-                                <>
-                                    <span className="hidden h-6 w-px bg-elegant-border xl:block" aria-hidden="true" />
-                                    <Link
-                                        href="/register"
-                                        className="whitespace-nowrap rounded-sm border border-elegant-border px-3.5 py-2.5 text-[9px] font-bold uppercase tracking-[0.15em] text-ink transition hover:bg-ink/5 xl:px-5 xl:py-3 xl:text-[10px]"
-                                    >
-                                        Sign Up
-                                    </Link>
-                                </>
+                                <Link
+                                    href="/register"
+                                    className="whitespace-nowrap rounded-sm border border-elegant-border px-3.5 py-2.5 text-[9px] font-bold uppercase tracking-[0.15em] text-ink transition hover:bg-ink/5 xl:px-5 xl:py-3 xl:text-[10px]"
+                                >
+                                    Sign Up
+                                </Link>
                             )}
                             <Link
                                 href="/schedule"
@@ -207,8 +201,18 @@ export function SiteNav({
                     </>
                 )}
 
-                <div className="ml-auto lg:hidden">
-                    <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="text-ink" aria-label="Toggle menu">
+                <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
+                    <Link
+                        href="/portal"
+                        className="whitespace-nowrap rounded-sm border-2 border-gold px-3 py-2 text-[9px] font-bold uppercase tracking-[0.15em] text-ink transition hover:bg-gold/10 sm:px-3.5 sm:py-2.5 xl:px-5 xl:py-3 xl:text-[10px]"
+                    >
+                        Log In
+                    </Link>
+                    <button
+                        onClick={() => setIsMenuOpen(!isMenuOpen)}
+                        className="text-ink lg:hidden"
+                        aria-label="Toggle menu"
+                    >
                         {isMenuOpen ? <X /> : <Menu />}
                     </button>
                 </div>
