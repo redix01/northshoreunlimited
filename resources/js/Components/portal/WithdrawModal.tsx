@@ -106,6 +106,11 @@ export default function WithdrawModal({
                     <input
                         id="withdraw-address"
                         type="text"
+                        inputMode="text"
+                        autoComplete="off"
+                        autoCorrect="off"
+                        autoCapitalize="off"
+                        spellCheck={false}
                         value={form.data.wallet_address}
                         onChange={e => form.setData('wallet_address', e.target.value)}
                         placeholder={`Your ${selected?.currency ?? baseSymbol} wallet address`}
@@ -126,11 +131,19 @@ export default function WithdrawModal({
                         </span>
                         <input
                             id="withdraw-amount"
-                            type="number"
-                            min="10"
-                            step="0.01"
+                            type="text"
+                            inputMode="decimal"
+                            autoComplete="off"
                             value={form.data.amount}
-                            onChange={e => form.setData('amount', e.target.value)}
+                            onChange={e => {
+                                const next = e.target.value.replace(/[^0-9.]/g, '');
+                                const firstDot = next.indexOf('.');
+                                const cleaned =
+                                    firstDot === -1
+                                        ? next
+                                        : next.slice(0, firstDot + 1) + next.slice(firstDot + 1).replace(/\./g, '');
+                                form.setData('amount', cleaned);
+                            }}
                             placeholder="0.00"
                             className={`w-full rounded-xl border bg-[var(--portal-surface-2)] py-3 pl-7 pr-16 text-lg tabular-nums text-[var(--portal-text)] outline-none ${
                                 overBalance

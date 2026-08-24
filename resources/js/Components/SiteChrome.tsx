@@ -1,6 +1,6 @@
 import { Link, usePage } from '@inertiajs/react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ChevronDown, MapPin, Menu, X } from 'lucide-react';
+import { ChevronDown, Mail, Menu, X } from 'lucide-react';
 import { ReactNode, useEffect, useRef, useState } from 'react';
 
 type SharedPageProps = {
@@ -183,11 +183,7 @@ export function SiteNav({
                         </nav>
 
                         <div className="hidden shrink-0 items-center gap-3 lg:flex xl:gap-5 2xl:gap-6">
-                            {/* Below xl the row is tight; the sign-up page carries its own sign-in link. */}
-                            <Link
-                                href="/portal"
-                                className={`${navLinkClass} ${registrationOpen ? 'hidden xl:inline' : ''}`}
-                            >
+                            <Link href="/portal" className={navLinkClass}>
                                 Log In
                             </Link>
                             {registrationOpen && (
@@ -264,14 +260,12 @@ export function SiteNav({
                                 <div className="space-y-5 normal-case tracking-normal">
                                     <div className="flex items-start gap-4">
                                         <IconTile>
-                                            <MapPin className="h-5 w-5" />
+                                            <Mail className="h-5 w-5" />
                                         </IconTile>
                                         <span className="pt-0.5">
-                                            <span className="block text-sm text-ink/62">Office</span>
+                                            <span className="block text-sm text-ink/62">Email</span>
                                             <span className="mt-0.5 block text-base font-medium leading-relaxed text-ink">
-                                                {contactDetails.officeLine1}
-                                                <br />
-                                                {contactDetails.officeLine2}
+                                                {contactDetails.email}
                                             </span>
                                         </span>
                                     </div>
@@ -377,10 +371,6 @@ export function SiteFooter() {
                         <h4 className="mb-5 text-[10px] font-semibold uppercase tracking-[0.3em] text-ink/60">
                             Contact
                         </h4>
-                        <address className="mb-8 space-y-1 text-sm not-italic leading-relaxed text-ink/65">
-                            <span className="block">{contactDetails.officeLine1}</span>
-                            <span className="block">{contactDetails.officeLine2}</span>
-                        </address>
                         <a
                             href={`mailto:${contactDetails.email}`}
                             className="mb-2 block text-sm text-ink/65 transition hover:text-gold-ink"
